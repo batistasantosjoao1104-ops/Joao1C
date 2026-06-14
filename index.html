@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agrinho e a Sustentabilidade na Plantação</title>
+  <style>
+    :root {
+      --fundo-escuro: #020202;
+      --fundo-dourado: #3e2c0c;
+      --laranja: #ff7f11;
+      --laranja-claro: #ff9f42;
+      --branco: #f6f5f1;
+      --cinza: #dad6c8;
+      --verde-folha: #66a56b;
+      --dourado-claro: #d4b674;
+      --sombra: rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, var(--fundo-escuro) 0%, #0c0a06 100%);
+      color: var(--branco);
+      line-height: 1.65;
+    }
+
+    .container {
+      width: min(1200px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2rem 0 4rem;
+    }
+
+    header {
+      padding: 2rem 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 28px;
+      background: rgba(16, 16, 16, 0.92);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      margin-bottom: 2rem;
+    }
+
+    .topo {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.6fr);
+      align-items: center;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--laranja);
+      font-size: 0.9rem;
+    }
+
+    .logo .badge {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 50%;
+      background: radial-gradient(circle at top, #ffb64f, #b15a07);
+      box-shadow: 0 0 20px rgba(255, 127, 17, 0.45);
+      color: var(--fundo-escuro);
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 4.2rem);
+      letter-spacing: -0.05em;
+      max-width: 11ch;
+      color: var(--laranja);
+    }
+
+    .chamada {
+      margin-top: 1rem;
+      max-width: 40rem;
+      color: var(--cinza);
+      font-size: 1.05rem;
+    }
+
+    .hero-card {
+      padding: 1.8rem 2rem;
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.3);
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 1.5rem 0 0;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--branco);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 0.85rem 1.3rem;
+      border-radius: 999px;
+      transition: transform 200ms ease, background 200ms ease, color 200ms ease;
+      font-size: 0.95rem;
+    }
+
+    nav a:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 127, 17, 0.14);
+      color: var(--laranja);
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    .painel {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .card {
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 2rem;
+      box-shadow: 0 30px 45px rgba(0, 0, 0, 0.18);
+      backdrop-filter: blur(14px);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      color: var(--laranja);
+      font-size: 1.6rem;
+    }
+
+    .card p {
+      margin: 1rem 0 0;
+      color: var(--branco);
+    }
+
+    .card ul {
+      margin: 1rem 0 0;
+      padding-left: 1.4rem;
+      color: var(--cinza);
+    }
+
+    .card ul li {
+      margin-bottom: 0.8rem;
+    }
+
+    .highlight {
+      color: var(--laranja);
+      font-weight: 700;
+    }
+
+    .banner {
+      padding: 2rem;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(255, 127, 17, 0.18), rgba(212, 182, 116, 0.18));
+      border: 1px solid rgba(212, 182, 116, 0.3);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .banner strong {
+      color: var(--laranja);
+    }
+
+    .topicos {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .bloco-branco {
+      background: #ffffff;
+      color: #111111;
+      border-radius: 24px;
+      padding: 2rem;
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .bloco-branco h3 {
+      color: #2d2d2d;
+      margin-top: 0;
+    }
+
+    .bloco-branco p,
+    .bloco-branco li {
+      color: #333333;
+    }
+
+    .destaque {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.75rem 1.2rem;
+      border-radius: 999px;
+      background: rgba(255, 127, 17, 0.12);
+      color: var(--laranja);
+      border: 1px solid rgba(255, 127, 17, 0.25);
+      font-weight: 700;
+    }
+
+    footer {
+      padding: 1rem 0 3rem;
+      color: var(--cinza);
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .badge-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      color: var(--laranja);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .lista-vantagens {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1rem;
+      padding-left: 1.1rem;
+      color: var(--cinza);
+    }
+
+    .lista-vantagens li {
+      position: relative;
+      padding-left: 1.1rem;
+    }
+
+    .lista-vantagens li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      color: var(--laranja);
+      font-weight: 800;
+    }
+
+    @media (max-width: 860px) {
+      .topo,
+      .painel,
+      .banner {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="topo">
+        <div>
+          <span class="logo"><span class="badge">A</span> Agrinho Sustentável</span>
+          <h1>Agrinho e a Sustentabilidade na Plantação</h1>
+          <p class="chamada">
+            Uma jornada visual sobre o que é bom para o solo, para o produtor e para o planeta. Aqui você encontra ideias sobre plantação responsável, agrotoxinas, novas práticas e como cultivar no futuro.
+          </p>
+        </div>
+        <div class="hero-card">
+          <p>
+            O Agrinho convida você a navegar por temas que conectam o agronegócio moderno ao cuidado com o meio ambiente. O objetivo é mostrar que a agricultura produtiva pode ser também sustentável, criativa e respeitosa.
+          </p>
+          <nav>
+            <a href="#agronegocio">Agronegócio</a>
+            <a href="#agrotoxicos">Agrotóxicos</a>
+            <a href="#plantacoes">Plantações</a>
+            <a href="#inovacao">Inovação</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section id="agronegocio" class="card">
+      <h2>Agronegócio com foco em sustentabilidade</h2>
+      <p>
+        O agronegócio não precisa ser sinônimo de desgaste ambiental. Em muitos países, o setor cresce com práticas sustentáveis, controle de perdas e investimentos em tecnologia que valorizam tanto a produção quanto a recuperação da natureza.
+      </p>
+      <div class="banner">
+        <div>
+          <p>
+            <strong>Países como Brasil, Estados Unidos e países da União Europeia</strong> têm mostrado como o agronegócio pode combinar escala e responsabilidade. O caminho envolve:
+          </p>
+          <ul class="lista-vantagens">
+            <li>uso eficiente da água;</li>
+            <li>rotação de culturas;</li>
+            <li>proteção de matas nativas;</li>
+            <li>maquinário com baixo consumo energético;</li>
+            <li>soluções agrícolas baseadas em dados.</li>
+          </ul>
+        </div>
+        <div>
+          <span class="destaque">Maior produtividade + menor impacto</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="plantacoes" class="painel">
+      <article class="card">
+        <h2>Tipos de plantação no agronegócio forte</h2>
+        <p>
+          Em territórios com agronegócio avançado, há diversidade de culturas: grãos, frutas, café, cana-de-açúcar, algodão e florestas plantadas. Esses sistemas podem ser orientados à conservação e à qualidade da agricultura.
+        </p>
+        <ul>
+          <li><span class="highlight">Grãos:</span> soja, milho e trigo seguem como pilares do comércio global.</li>
+          <li><span class="highlight">Fruticultura:</span> integração de pomares em sistemas agroflorestais reduz riscos e aumenta renda.</li>
+          <li><span class="highlight">Cana-de-açúcar:</span> a produção pode se aproveitar de subprodutos para energia e biocombustíveis.</li>
+          <li><span class="highlight">Culturas de cobertura:</span> protegem o solo entre safras e melhoram a estrutura do terreno.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h2>Sustentabilidade de ponta</h2>
+        <p>
+          Países com boa infraestrutura aplicam sensores, inteligência artificial e pesquisa na lavoura. O resultado é menor desperdício, menor uso de insumos e maior capacidade para adaptar a produção ao clima.
+        </p>
+        <ul>
+          <li>uso de satélite e drones para mapear áreas;</li>
+          <li>monitoramento da umidade e do clima;</li>
+          <li>planejamento de plantio alinhado à sazonalidade;</li>
+          <li>recuperação de áreas degradadas com culturas de restauração.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="agrotoxicos" class="card">
+      <h2>O uso de agrotóxicos e seus riscos</h2>
+      <p>
+        Agrotóxicos são importantes para controlar pragas, doenças e ervas daninhas, mas também podem causar impactos sérios quando usados de forma excessiva ou incorreta. O solo, a água e a biodiversidade sofrem com resíduos que permanecem no ambiente.
+      </p>
+      <p>
+        O Agrinho alerta: não é apenas sobre quantidade, é sobre qualidade do manejo, regulamentação e cuidado humano. Muitas vezes, o problema não está no composto em si, mas em aplicar algo inadequado no lugar errado.
+      </p>
+      <div class="bloco-branco">
+        <h3>Consequências para o meio-ambiente</h3>
+        <ul>
+          <li>contaminação de rios e aquíferos;</li>
+          <li>redução de insetos polinizadores;</li>
+          <li>perda de micro-organismos do solo;</li>
+          <li>impacto na saúde de agricultores e comunidades próximas.</li>
+        </ul>
+        <p>
+          Por isso, é importante entender que a sustentabilidade exige equilíbrio: proteger a plantação sem sacrificar a natureza. O uso responsável de defensivos é uma etapa de um processo maior.
+        </p>
+      </div>
+    </section>
+
+    <section class="topicos">
+      <div class="bloco-branco">
+        <h3>Como reduzir o uso de agrotóxicos</h3>
+        <p>
+          Há práticas que ajudam a diminuir a dependência de agroquímicos, como integrar instrumentos naturais e melhorar o manejo da lavoura.
+        </p>
+        <ul>
+          <li>rotacionar culturas para reduzir a pressão de pragas;</li>
+          <li>adotar controle biológico com inimigos naturais das pragas;</li>
+          <li>plantar cercas-vivas e corredores ecológicos para proteger o equilíbrio;</li>
+          <li>usar pulverizadores calibrados e técnicas de aplicação sustentáveis;</li>
+          <li>trabalhar com sementes resistentes e variedades adaptadas ao clima local.</li>
+        </ul>
+      </div>
+      <div class="bloco-branco">
+        <h3>Práticas que o Agrinho recomenda</h3>
+        <p>
+          Pequenas mudanças no dia a dia da plantação podem gerar grandes resultados se somadas. O Agrinho incentiva a busca por inovação e pelas tradições que protegem a fertilidade do solo.
+        </p>
+        <ul>
+          <li>uso de compostagem para devolver nutrientes ao solo;</li>
+          <li>adoção de adubação verde com leguminosas;</li>
+          <li>prevenção de erosão com cobertura vegetal permanente;</li>
+          <li>monitoramento constante do solo em vez de aplicação cega.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="painel">
+      <article class="card">
+        <h2>O papel do produtor e da comunidade</h2>
+        <p>
+          A sustentação de plantações responsáveis depende de conhecimento, planejamento e cooperação. Quando produtores, técnicos e consumidores conversam, o resultado é uma cadeia produtiva mais justa e segura.
+        </p>
+        <ul>
+          <li>capacitação de trabalhadores rurais;</li>
+          <li>transparência sobre práticas agrícolas;</li>
+          <li>consumo consciente de produtos sustentáveis;</li>
+          <li>valorizar alimentos produzidos com respeito ao meio ambiente.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h2>Inovações e soluções sustentáveis</h2>
+        <p>
+          A agroecologia e a agricultura de precisão estão entre as principais ferramentas da nova geração de plantações. Elas tornam possível produzir mais com menos impacto, preservando recursos naturais e garantindo qualidade.
+        </p>
+        <ul>
+          <li>tecnologia de sensores e automação;</li>
+          <li>plantio direto e rotação de culturas;</li>
+          <li>uso de fertilizantes naturais e microbiologia do solo;</li>
+          <li>recuperação de áreas degradadas com espécies nativas.</li>
+        </ul>
+      </article>
+    </section>
+
+    <footer>
+      <p>
+        Página criada para estudar o tema “Agrinho e a sustentabilidade na plantação”. O foco é inspirar práticas mais responsáveis no campo e lembrar que produzir bem também é cuidar do planeta.
+      </p>
+      <p>© 2026 Agrinho Sustentável</p>
+    </footer>
+  </div>
+</body>
+</html>
